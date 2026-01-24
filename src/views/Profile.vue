@@ -108,7 +108,7 @@ export default {
     logout() {
       this.$confirm(
         "Se sim, clique em OK",
-        "Queres mesmo sair do Animalec?",
+        "Queres mesmo sair do Projeto?",
         "warning",
         { confirmButtonText: "OK", cancelButtonText: "Cancelar" }
       ).then(

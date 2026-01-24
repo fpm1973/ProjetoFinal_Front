@@ -10,6 +10,8 @@ import moduleSponsor from "./sponsors/sponsor.module";
 import moduleQuiz from "./quizzes/quiz.module";
 import moduleQuestion from "./questions/question.module";
 
+import moduleDocente from "./docentes/docente.module";
+
 Vue.use(Vuex);
 
 export default new Vuex.Store({
@@ -21,6 +23,7 @@ export default new Vuex.Store({
     auth: moduleAuth,
     animal: moduleAnimal,
     expert: moduleExpert,
+    docente: moduleDocente,
     sponsor: moduleSponsor,
     user: moduleUser,
     quiz: moduleQuiz,

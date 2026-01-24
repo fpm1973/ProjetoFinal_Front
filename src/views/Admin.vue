@@ -1,7 +1,7 @@
 <template>
   <section class="page-section">
     <b-container fluid>
-      <HeaderPage title="Gestão do Animalec"/>
+      <HeaderPage title="Gestão de propostas académicas"/>
 
       <b-row>
         <b-col cols="4"></b-col>
@@ -15,7 +15,7 @@
             <AdminOptionBox routeName="listQuestions" iconName="question-circle"  title="Questões"/>
           </b-card-group>
           <b-card-group deck class="mt-3">
-            <AdminOptionBox routeName="listExperts" iconName="user-tie"  title="Expert"/>
+            <AdminOptionBox routeName="listDocentes" iconName="user-tie"  title="Docente"/>
             <AdminOptionBox routeName="listSponsors" iconName="handshake"  title="Sponsor"/>
           </b-card-group>
         </b-col>

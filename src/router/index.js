@@ -63,7 +63,7 @@ const routes = [
     path: "/admin/experts/add",
     name: "addExpert",
     component: () => import("@/views/experts/AddExpert.vue")
-  },  
+  },
   {
     path: "/admin/experts/:expertId",
     name: "editExpert",
@@ -78,11 +78,26 @@ const routes = [
     path: "/admin/sponsors/add",
     name: "addSponsor",
     component: () => import("@/views/sponsors/AddSponsor.vue")
-  },  
+  },
   {
     path: "/admin/sponsors/:sponsorId",
     name: "editSponsor",
     component: () => import("@/views/sponsors/EditSponsor.vue")
+  },
+  {
+    path: "/admin/docentes",
+    name: "listDocentes",
+    component: () => import("@/views/docentes/ListDocentes.vue")
+  },
+  {
+    path: "/admin/docentes/add",
+    name: "addDocente",
+    component: () => import("@/views/docentes/AddDocente.vue")
+  },
+  {
+    path: "/admin/docentes/:docenteId",
+    name: "editDocente",
+    component: () => import("@/views/docentes/EditDocente.vue")
   },
   {
     path: "/admin/users",
@@ -138,7 +153,7 @@ const routes = [
       rule: "user"
     }
   },
-  
+
   {
     path: "/quizzes",
     name: "quizzes",

@@ -197,9 +197,9 @@
 
           <!-- Footer About Text -->
           <div class="col-lg-4">
-            <h4 class="text-uppercase mb-4">Sobre o Animalec</h4>
+            <h4 class="text-uppercase mb-4">Sobre o Projeto</h4>
             <p class="lead mb-0">
-              Animalec usa tema de Bootstrap com licença MIT, gratuito e criado
+              Projeto usa tema de Bootstrap com licença MIT, gratuito e criado
               por
               <a href="http://startbootstrap.com" target="_blank"
                 >StartBootstrap</a
@@ -213,7 +213,7 @@
     <!-- Copyright Section -->
     <section class="copyright py-4 text-center text-white">
       <div class="container">
-        <small>Copyright &copy; ANIMALEC 2020</small>
+        <small>Copyright &copy; PROJETO 2026</small>
       </div>
     </section>
 
