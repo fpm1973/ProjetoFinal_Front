@@ -5,9 +5,10 @@
     <b-row>
       <b-col>
     
-          
+          <h4 class="text-uppercase mb-4">Arquitetura da aplicação Web</h4>
+
           <p class="masthead-subheading font-weight-light">
-            Aprender tudo sobre animais de uma forma divertida!
+            Sistema de registo de propostas de trabalhos
           </p>
       </b-col>
     </b-row>      
@@ -22,13 +23,10 @@
 
           <!-- Footer About Text -->
           <div class="col-lg-12">
-            <h4 class="text-uppercase mb-4">Sobre o Projeto</h4>
             <p class="lead mb-0">
-              Projeto usa tema de Bootstrap com licença MIT, gratuito e criado
-              por
-              <a href="http://startbootstrap.com" target="_blank"
-                >StartBootstrap</a
-              >.
+              <b>Front-end</b> Desenvolvido com tecnologias Vue.js para criar interfaces interativas.<br>
+              <b>Back-end:</b> Implementado em Node.js, com APIs RESTful para interagir com os dados da Base de Dados.<br>
+              <b>Base de Dados</b> MongoDB.<br>
             </p>
           </div>
         </div>

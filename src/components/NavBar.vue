@@ -16,7 +16,9 @@
       <b-collapse id="nav-collapse" is-nav>
         <!-- Right aligned nav items -->
         <b-navbar-nav class="ml-auto mr-5">
-          <b-nav-item to="#docentes">LISTA DOCENTES</b-nav-item>
+          <b-nav-item :to="{ name: 'docentes' }">
+            <h5 class="text-uppercase font-weight-light btn-link kbd kbd text-white">LISTA DOCENTES</h5>
+          </b-nav-item>
           <div v-if="isUserLoggedIn">
             <div v-if="getUserType === 'user'">
              </div>
@@ -25,7 +27,7 @@
             </div>
           </div>
           <div v-else>
-            <b-nav-item :to="{ name: 'login' }">LOGIN</b-nav-item>
+            <b-nav-item :to="{ name: 'login' }"><h5 class="text-uppercase font-weight-light btn-link kbd kbd text-white">LOGIN</h5></b-nav-item>
           </div>
         </b-navbar-nav>
       </b-collapse>
@@ -37,7 +39,6 @@
 import { mapGetters } from "vuex";
 export default {
   computed: {
-    ...mapGetters(["getUserLevelByPoints"]),
     ...mapGetters("auth", [
       "isUserLoggedIn",
       "getProfileName",

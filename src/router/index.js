@@ -44,6 +44,14 @@ const routes = [
     name: "listUsers",
     component: () => import("@/views/users/ListUsers.vue")
   },
+
+
+  {
+    path: "/docentes",
+    name: "docentes",
+    component: () => import("@/views/Docentes.vue")
+  },
+
   {
     path: "/admin/users/add",
     name: "addUser",

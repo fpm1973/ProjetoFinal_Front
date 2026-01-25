@@ -10,11 +10,7 @@ const state = {
   message: ""
 };
 
-const getters = {
-  getUserLevelByPoints: state => points => {
-    return state.userLevels.find(userLevel => points <= userLevel.max)
-  }
-};
+
 
 const actions = {
   [SEND_EMAIL]: ({ commit, rootState }, payload) => {
@@ -43,7 +39,6 @@ export const mutations = {
 export default {
   namespaced: true,
   state,
-  getters,
   actions,
   mutations
 }
