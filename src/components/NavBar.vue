@@ -5,9 +5,9 @@
         <router-link
           :to="{ name: 'home' }"
           tag="img"
-          :src="require('@/assets/animalec_line.png')"
-          style="width:250px; height:50px"
-          title="Página principal do Projeyo"
+          :src="require('@/assets/projeto_line.png')"
+          style="width:180px; height:70px"
+          title="Página principal do Projeto"
         />
       </b-navbar-brand>
 
