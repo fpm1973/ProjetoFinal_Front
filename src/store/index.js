@@ -4,12 +4,6 @@ import Vuex from "vuex";
 import moduleBase from "./module";
 import moduleAuth from "./auth/auth.module";
 import moduleUser from "./users/user.module";
-import moduleAnimal from "./animals/animal.module";
-import moduleExpert from "./experts/expert.module";
-import moduleSponsor from "./sponsors/sponsor.module";
-import moduleQuiz from "./quizzes/quiz.module";
-import moduleQuestion from "./questions/question.module";
-
 import moduleDocente from "./docentes/docente.module";
 
 Vue.use(Vuex);
@@ -21,12 +15,7 @@ export default new Vuex.Store({
   actions: moduleBase.actions,
   modules: {
     auth: moduleAuth,
-    animal: moduleAnimal,
-    expert: moduleExpert,
     docente: moduleDocente,
-    sponsor: moduleSponsor,
-    user: moduleUser,
-    quiz: moduleQuiz,
-    question: moduleQuestion
+    user: moduleUser
   }
 });

@@ -1,7 +1,7 @@
 <template>
   <section class="page-section">
     <b-container>
-      <HeaderPage title="Animais" />
+      <HeaderPage title="Docentes" />
 
       <!-- Portfolio Grid Items -->
       <b-row>
@@ -36,30 +36,30 @@
           </select>
         </div>
         <div class="form-group mb-5">
-          <button class="btn btn-success btn-lg" @click="sortAnimals">
+          <button class="btn btn-success btn-lg" @click="sortDocentes">
             <i :class="classSorter"></i> ordenar
           </button>
         </div>
       </b-row>
       <div class="row">
-        <Animal v-for="a in filteredAnimals" :key="a.id" :animal="a"></Animal>
+        <Docente v-for="a in filteredDocentes" :key="a.id" :docente="a"></Docente>
       </div>
     </b-container>
   </section>
 </template>
 
 <script>
-import Animal from "@/components/Animal.vue";
+import Docente from "@/components/Docente.vue";
 import HeaderPage from "@/components/HeaderPage.vue";
-import { FETCH_ANIMALS } from "@/store/animals/animal.constants";
+import { FETCH_DOCENTES } from "@/store/docentes/docente.constants";
 
 import { mapGetters } from "vuex";
 
 export default {
-  name: "Animals",
+  name: "Docentes",
   components: {
     HeaderPage,
-    Animal
+    Docente
   },
   data: function() {
     return {
@@ -67,64 +67,64 @@ export default {
       filterGroup: "todos",
       filterLevel: "todos",
       reverse: false,
-      animals: [],
+      docentes: [],
       userLevel:0
     };
   },
   computed: {
     ...mapGetters(["getUserLevelByPoints"]),
     ...mapGetters('auth', ["getProfile"]),
-    ...mapGetters("animal", ["getAnimals","getMessage"]),
+    ...mapGetters("docente", ["getDocentes","getMessage"]),
     classSorter() {
       return {
         "fas fa-sort-alpha-up": !this.reverse,
         "fas fa-sort-alpha-down": this.reverse
       };
     },
-    filteredAnimals() {
-      return this.animals.filter(animal => {
+    filteredDocentes() {
+      return this.docentes.filter(docente => {
         let filterNameResult = true,
           filterGroupResult = true,
           filterLevelResult = true;
         if (this.filterName != "") {
-          filterNameResult = animal.name.includes(this.filterName);
+          filterNameResult = docente.name.includes(this.filterName);
         }
         if (this.filterName != "") {
-          filterNameResult = animal.name.includes(this.filterName);
+          filterNameResult = docente.name.includes(this.filterName);
         }
         if (this.filterGroup != "todos") {
-          filterGroupResult = animal.group == this.filterGroup;
+          filterGroupResult = docente.group == this.filterGroup;
         }
         if (this.filterLevel != "todos") {
-          filterLevelResult = animal.level == this.filterLevel;
+          filterLevelResult = docente.level == this.filterLevel;
         }
         return filterNameResult && filterGroupResult && filterLevelResult;
       });
     }
   },
   methods: {
-    compareAnimalNames(animal1, animal2) {
+    compareDocenteNames(docente1, docente2) {
       if (!this.reverse) {
-        if (animal1.name > animal2.name) return 1;
-        if (animal1.name < animal2.name) return -1;
+        if (docente1.name > docente2.name) return 1;
+        if (docente1.name < docente2.name) return -1;
       } else {
-        if (animal1.name < animal2.name) return 1;
-        if (animal1.name > animal2.name) return -1;
+        if (docente1.name < docente2.name) return 1;
+        if (docente1.name > docente2.name) return -1;
       }
       return 0;
     },
-    sortAnimals() {
-      this.animals.sort(this.compareAnimalNames);
+    sortDocentes() {
+      this.docentes.sort(this.compareDocenteNames);
       this.reverse = !this.reverse;
     }
   },
   created() {
     this.$store
-      .dispatch(`animal/${FETCH_ANIMALS}`)
+      .dispatch(`docente/${FETCH_DOCENTES}`)
       .then(
         () => {
-          this.animals = this.getAnimals.filter(
-            animal => animal.level <= this.getUserLevelByPoints(this.getProfile.gamification.points).level
+          this.docentes = this.getDocentes.filter(
+            docente => docente.level <= this.getUserLevelByPoints(this.getProfile.gamification.points).level
           )
         },
         err => this.$alert(`${err.message}`, "Erro", "error")

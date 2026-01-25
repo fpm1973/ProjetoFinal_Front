@@ -1,13 +1,13 @@
 <template>
   <section class="page-section">
     <b-container>
-      <HeaderPage :title="animal.name" />
+      <HeaderPage :title="docente.name" />
       <b-row>
         <b-col>
           <b-card class="overflow-hidden" style="max-width: 1540px; ">
             <b-row>
               <b-col md="6" align="center">
-                <b-card-img :src="animal.links[0].url" class="rounded-0 mb-2"></b-card-img>
+                <b-card-img :src="docente.links[0].url" class="rounded-0 mb-2"></b-card-img>
                 <br />
                 <b-button variant="danger" class="mr-2" @click="setComment()">
                   <i class="fas fa-arrow-alt-circle-left"></i>
@@ -17,31 +17,31 @@
                 </b-button>
               </b-col>
               <b-col md="6">
-                <b-card-body :title="animal.name + ' (' + animal.group + ')'">
+                <b-card-body :title="docente.nome + ' (' + docente.curso + ')'">
                   <b-card-text align="left">
                     <!-- Level -->
                     <i class="fas fa-medal fa-lg ml-2"></i>
-                    {{animal.level}}
+                    {{docente.level}}
                     <!-- Evaluation -->
                     <i class="fas fa-star fa-lg ml-2"></i>
-                    {{animal.evaluation.length}}
+                    {{docente.evaluation.length}}
                     <!-- Comments -->
                     <i class="fas fa-comment fa-lg ml-2" @click="showComments()"></i>
-                    {{animal.comments.length}}
+                    {{docente.comments.length}}
                     <!-- Ranking -->
                     <i class="fas fa-clipboard-list fa-lg ml-2"></i>
                     3
                   </b-card-text>
                   <b-card-text>
                     <b>Descrição:</b>
-                    {{animal.description}}
+                    {{docente.description}}
                   </b-card-text>
                   <b-card-text>
                     <b>Comentários:</b>
                     <b-alert
                       show
                       variant="secondary"
-                      v-for="comment in this.animal.comments"
+                      v-for="comment in this.docente.comments"
                       :key="comment._id"
                     >
                       <b>{{comment.user.name}}</b>
@@ -69,13 +69,13 @@
                       <b-button
                         variant="outline-success"
                         class="mr-2"
-                        @click="showVideo(animal.links[1].url)"
+                        @click="showVideo(docente.links[1].url)"
                       >
                         <i class="fas fa-video"></i> VER VÍDEO
                       </b-button>
 
                       <router-link
-                        :to="{name: 'animals'}"
+                        :to="{name: 'docente'}"
                         tag="b-button"
                         variant="outline-danger"
                         align="center"
@@ -97,21 +97,21 @@
 
 <script>
 import HeaderPage from "@/components/HeaderPage.vue";
-import { EDIT_ANIMAL } from "@/store/animals/animal.constants";
+import { EDIT_DOCENTE } from "@/store/docentes/docente.constants";
 import { mapGetters } from "vuex";
 export default {
-  name: "Animal",
+  name: "Docente",
   components: {
     HeaderPage
   },
   data: function() {
     return {
-      animal: "",
+      docente: "",
       comment: ""
     };
   },
   computed: {
-    ...mapGetters("animal", ["getAnimalsById", "getMessage"]),
+    ...mapGetters("docente", ["getDocentesById", "getMessage"]),
     ...mapGetters("auth", ["getProfile"]),
     ...mapGetters("user", ["getUsersById","getNameById"]),
     ...mapGetters(["getUserLevelByPoints"])
@@ -142,7 +142,7 @@ export default {
     },
     generateComments() {
       let comments = "";
-      for (let comment of this.animal.comments) {
+      for (let comment of this.docente.comments) {
         comments += `
         <b-alert show variant="secondary">
           
@@ -156,12 +156,12 @@ export default {
       return comments;
     },
     setComment() {
-      this.animal.comments.push({
+      this.docente.comments.push({
         body: this.comment,
         user: this.getProfile._id,
         date: this.getCurrentDateTime()
       });
-      this.$store.dispatch(`animal/${EDIT_ANIMAL}`, this.animal).then(
+      this.$store.dispatch(`docente/${EDIT_DOCENTE}`, this.docente).then(
         () => {
           this.$alert(`Obrigado pelo comentário!`, "Comentários", "success");
         },
@@ -190,7 +190,7 @@ export default {
     }
   },
   created() {
-    this.animal = this.getAnimalsById(this.$route.params.animalId);
+    this.docente = this.getDocentesById(this.$route.params.docenteId);
   }
 };
 </script>

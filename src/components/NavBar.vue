@@ -16,26 +16,10 @@
       <b-collapse id="nav-collapse" is-nav>
         <!-- Right aligned nav items -->
         <b-navbar-nav class="ml-auto mr-5">
-          <b-nav-item :to="{ name: 'docentes' }" :disabled="!isUserLoggedIn"
-            >DOCENTES</b-nav-item
-          >
-          <b-nav-item to="#contacts">CONTACTOS</b-nav-item>
+          <b-nav-item to="#docentes">LISTA DOCENTES</b-nav-item>
           <div v-if="isUserLoggedIn">
             <div v-if="getUserType === 'user'">
-              <b-nav-item :to="{ name: 'profile' }">
-                <img
-                  class="avatar"
-                  :src="
-                    require(`@/assets/avatars/${
-                      this.getUserLevelByPoints(
-                        this.getProfile.gamification.points
-                      ).avatar
-                    }.png`)
-                  "
-                  :title="getProfileName"
-                />
-              </b-nav-item>
-            </div>
+             </div>
             <div v-else>
               <b-nav-item :to="{ name: 'admin' }">ADMIN</b-nav-item>
             </div>

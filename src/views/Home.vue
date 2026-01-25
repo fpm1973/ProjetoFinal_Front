@@ -55,7 +55,6 @@
 </template>
 
 <script>
-import { FETCH_ANIMALS } from "@/store/animals/animal.constants";
 import { FETCH_USERS } from "@/store/users/user.constants";
 import { SEND_EMAIL } from "@/store/constants";
 import router from "@/router";
@@ -89,7 +88,6 @@ export default {
   },
   created() {
     if (this.isUserLoggedIn) {
-      this.$store.dispatch(`animal/${FETCH_ANIMALS}`);
       this.$store.dispatch(`user/${FETCH_USERS}`);
     }
   }
