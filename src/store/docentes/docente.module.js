@@ -42,7 +42,7 @@ const actions = {
       docenteService.addDocente(rootState.auth.token, payload)
         .then(
           res => {
-            commit(SET_MESSAGE, `O docente ${res.body.name} foi adicionado com sucesso!`);
+            commit(SET_MESSAGE, `O docente ${res.body.nome} foi adicionado com sucesso!`);
             resolve(res)
           }, err => {
             commit(SET_MESSAGE, err.message)
@@ -55,7 +55,7 @@ const actions = {
       docenteService.editDocente(rootState.auth.token, payload)
         .then(
           res => {
-            commit(SET_MESSAGE, `O docente ${res.body.name} foi atualizado com sucesso!`);
+            commit(SET_MESSAGE, `O docente ${res.body.nome} foi atualizado com sucesso!`);
             resolve(res)
           }, err => {
             commit(SET_MESSAGE, err)

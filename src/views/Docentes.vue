@@ -103,7 +103,7 @@ export default {
         this.docentes = [...this.getDocentes]; 
       })
       .catch(err => {
-        this.$alert(err.message, "Erro de Acesso", "error");
+        this.$alert(err.message, "Erro de Acesso....", "error");
       });
   }
 };
