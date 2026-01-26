@@ -45,7 +45,9 @@
             <div v-if="getUserType === 'user'">
              </div>
             <div v-else>
-              <b-nav-item :to="{ name: 'admin' }"><h5 class="text-uppercase font-weight-light btn-link kbd kbd text-white">SAIR</h5></b-nav-item>
+              <b-nav-item @click="logout">
+                <h5 class="text-uppercase font-weight-light btn-link kbd text-white">SAIR</h5>
+              </b-nav-item>
             </div>
           </div>
           <div v-else>
@@ -59,6 +61,7 @@
 
 <script>
 import { mapGetters } from "vuex";
+
 export default {
   computed: {
     ...mapGetters("auth", [
@@ -67,6 +70,17 @@ export default {
       "getUserType",
       "getProfile"
     ])
+  },
+  methods: {
+    logout() {
+      // 1. Chama a action de logout que criamos no passo anterior
+      this.$store.dispatch("auth/logout");
+      
+      // 2. Redireciona para a home ou login após sair
+      if (this.$route.name !== 'home') {
+        this.$router.push({ name: 'home' });
+      }
+    }
   }
 };
 </script>

@@ -49,6 +49,11 @@ const actions = {
     })
   },
 
+  logout: ({ commit }) => {
+    commit(AUTH_LOGOUT_SUCCESS);
+  },
+
+
   [AUTH_REGISTER]: async ({ commit }, payload) => {
     return new Promise((resolve, reject) => {
       authService.register(payload)
