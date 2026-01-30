@@ -37,17 +37,36 @@
                 <option value="Mecânica">Mecânica</option>              
               </select>
             </div>
+ 
             <div class="form-group">
               <input
-                v-model="docente.password"
+                v-model="docente.auth.username"
                 type="text"
                 class="form-control form-control-lg"
-                id="txtPassword"
-                placeholder="escreve palavra-passe"
+                id="txtEmail"
+                placeholder="escreve username"
                 required
               />
             </div>
-
+            <div class="form-group">
+              <input
+                v-model="docente.auth.password"
+                type="password"
+                class="form-control form-control-lg"
+                id="txtPassword"
+                placeholder="escreve password"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                v-model="docente.auth.password"
+                type="password"
+                class="form-control form-control-lg"
+                id="txtConfirmPassword"
+                placeholder="confirma password"
+              />
+            </div>
 
 
             <button type="submit" class="btn btn-outline-success btn-lg mr-2">

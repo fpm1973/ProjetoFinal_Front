@@ -18,24 +18,7 @@ export const authService = {
       throw Error(handleResponses(response.status));
     }
   },
-  /**
-   * Registers a new user
-   * @param {asd ads} payload
-   */
-  async register(payload) {
-    const response = await fetch(`${API_URL}/users`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json;charset=utf-8"
-      },
-      body: JSON.stringify(payload)
-    });
-    if (response.ok) {
-      return await response.json();
-    } else {
-      throw Error(handleResponses(response.status));
-    }
-  },
+
   async getInfo(token) {
     const response = await fetch(`${API_URL}/auth`, {
       method: "GET",

@@ -1,4 +1,6 @@
 import docenteService from "@/api/docente.service";
+import bcrypt from "bcryptjs"; // 1. Importar a biblioteca
+
 import {
   // Actions
   FETCH_DOCENTES,
@@ -38,31 +40,42 @@ const actions = {
     })
   },
   [ADD_DOCENTE]: ({ commit, rootState }, payload) => {
-    return new Promise((resolve, reject) => {
-      docenteService.addDocente(rootState.auth.token, payload)
-        .then(
-          res => {
-            commit(SET_MESSAGE, `O docente ${res.body.nome} foi adicionado com sucesso!`);
-            resolve(res)
-          }, err => {
-            commit(SET_MESSAGE, err.message)
-            reject(err)
-          });
+    return new Promise(async (resolve, reject) => {
+      try {
+        // 2. Gerar o hash da password antes de enviar
+        const salt = await bcrypt.genSalt(10);
+        payload.auth.password = await bcrypt.hash(payload.auth.password, salt);
+
+        const res = await docenteService.addDocente(rootState.auth.token, payload);
+        commit(SET_MESSAGE, `O docente ${res.body.nome} foi adicionado com sucesso!`);
+        resolve(res);
+      } catch (err) {
+        commit(SET_MESSAGE, err.message);
+        reject(err);
+      }
     });
   },
+
   [EDIT_DOCENTE]: ({ commit, rootState }, payload) => {
-    return new Promise((resolve, reject) => {
-      docenteService.editDocente(rootState.auth.token, payload)
-        .then(
-          res => {
-            commit(SET_MESSAGE, `O docente ${res.body.nome} foi atualizado com sucesso!`);
-            resolve(res)
-          }, err => {
-            commit(SET_MESSAGE, err)
-            reject(err)
-          });
+    return new Promise(async (resolve, reject) => {
+      try {
+        // 3. Verificar se a password foi alterada no formulário de edição
+        // Se o campo estiver vazio ou não existir, não fazemos hash (mantém a antiga)
+        if (payload.auth && payload.auth.password) {
+          const salt = await bcrypt.genSalt(10);
+          payload.auth.password = await bcrypt.hash(payload.auth.password, salt);
+        }
+
+        const res = await docenteService.editDocente(rootState.auth.token, payload);
+        commit(SET_MESSAGE, `O docente ${res.body.nome} foi atualizado com sucesso!`);
+        resolve(res);
+      } catch (err) {
+        commit(SET_MESSAGE, err);
+        reject(err);
+      }
     });
   },
+
   [REMOVE_DOCENTE]: ({ commit, rootState }, id) => {
     return new Promise((resolve, reject) => {
       docenteService.removeDocente(rootState.auth.token, id)

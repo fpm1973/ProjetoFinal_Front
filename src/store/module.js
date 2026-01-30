@@ -1,7 +1,7 @@
-import emailService from "@/api/email.service";
+
 import {
   // Actions  
-  SEND_EMAIL,
+
   // Mutations
   SET_MESSAGE
 } from "./constants";
@@ -13,21 +13,7 @@ const state = {
 
 
 const actions = {
-  [SEND_EMAIL]: ({ commit, rootState }, payload) => {
-    return new Promise((resolve, reject) => {
-      emailService.sendEmail(rootState.auth.token, payload)
-        .then(
-          res => {
-            commit(SET_MESSAGE, "sucesso!");
-            resolve(res)
-          },
-          err => {
-            commit(SET_MESSAGE, err.message)
-            reject(err)
-          }
-        );
-    });
-  },
+
 };
 
 export const mutations = {

@@ -15,11 +15,6 @@ const routes = [
     component: () => import("@/views/Login.vue")
   },
   {
-    path: "/register",
-    name: "register",
-    component: () => import("@/views/Register.vue")
-  },
-  {
     path: "/admin",
     name: "admin",
     component: () => import("@/views/Admin.vue")
@@ -39,11 +34,6 @@ const routes = [
     name: "editDocente",
     component: () => import("@/views/docentes/EditDocente.vue")
   },
-  {
-    path: "/admin/users",
-    name: "listUsers",
-    component: () => import("@/views/users/ListUsers.vue")
-  },
 
 
   {
@@ -52,16 +42,6 @@ const routes = [
     component: () => import("@/views/Docentes.vue")
   },
 
-  {
-    path: "/admin/users/add",
-    name: "addUser",
-    component: () => import("@/views/users/AddUser.vue")
-  },
-  {
-    path: "/admin/users/:userId",
-    name: "editUser",
-    component: () => import("@/views/users/EditUser.vue")
-  },
   // Redirect to 404 page, if no match found
   {
     path: "*",

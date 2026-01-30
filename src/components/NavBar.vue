@@ -17,7 +17,7 @@
         <!-- Right aligned nav items -->
         <b-navbar-nav class="ml-auto mr-5">
           <!--b-nav-item :to="{ name: 'docentes' }">
-            <h5 class="text-uppercase font-weight-light btn-link kbd kbd text-white">LISTA DOCENTES</h5>
+            <h5 class="text-uppercase font-weight-light btn-link kbd kbd text-white">LISTA1 DOCENTES</h5>
           </b-nav-item-->
 
           <div v-if="isUserLoggedIn">

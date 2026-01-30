@@ -3,7 +3,7 @@ import Vuex from "vuex";
 
 import moduleBase from "./module";
 import moduleAuth from "./auth/auth.module";
-import moduleUser from "./users/user.module";
+
 import moduleDocente from "./docentes/docente.module";
 
 Vue.use(Vuex);
@@ -15,7 +15,6 @@ export default new Vuex.Store({
   actions: moduleBase.actions,
   modules: {
     auth: moduleAuth,
-    docente: moduleDocente,
-    user: moduleUser
+    docente: moduleDocente
   }
 });

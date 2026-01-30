@@ -1,15 +1,15 @@
 import { authService } from "@/api/auth.service.js";
 import {
   AUTH_LOGIN,
-  AUTH_REGISTER,
+
   AUTH_INFO,
   AUTH_LOGIN_SUCCESS,
   AUTH_LOGOUT_SUCCESS,
-  AUTH_REGISTER_SUCCESS,
+
   SET_MESSAGE
 } from "./auth.constants";
 
-import { STORAGE_ACCESS_TOKEN, STORAGE_USER_PROFILE } from "../constants";
+import { STORAGE_ACCESS_TOKEN, STORAGE_DOCENTE_PROFILE } from "../constants";
 
 const state = {
   message: "",
@@ -18,8 +18,8 @@ const state = {
     sessionStorage.getItem(STORAGE_ACCESS_TOKEN) ||
     "",
   profile: JSON.parse(
-    localStorage.getItem(STORAGE_USER_PROFILE) ||
-    sessionStorage.getItem(STORAGE_USER_PROFILE) ||
+    localStorage.getItem(STORAGE_DOCENTE_PROFILE) ||
+    sessionStorage.getItem(STORAGE_DOCENTE_PROFILE) ||
     "{}"
   )
 };
@@ -54,16 +54,6 @@ const actions = {
   },
 
 
-  [AUTH_REGISTER]: async ({ commit }, payload) => {
-    return new Promise((resolve, reject) => {
-      authService.register(payload)
-        .then(res => {
-          commit(SET_MESSAGE, `O utilizador ${res.body.name} foi adicionado com sucesso!`);
-          resolve(res);
-        })
-        .catch(err => reject(err))
-    });
-  },
 
   [AUTH_INFO]: async ({ commit }) => {
     commit(
@@ -82,18 +72,16 @@ export const mutations = {
     state.token = data.token;
     localStorage.STORAGE_ACCESS_TOKEN = data.token;
     state.profile = data.profile;
-    localStorage.STORAGE_USER_PROFILE = JSON.stringify(data.profile);
+    localStorage.STORAGE_DOCENTE_PROFILE = JSON.stringify(data.profile);
   },
 
   [AUTH_LOGOUT_SUCCESS]: state => {
     state.token = "";
     state.profile = {};
     localStorage.removeItem(STORAGE_ACCESS_TOKEN);
-    localStorage.removeItem(STORAGE_USER_PROFILE);
+    localStorage.removeItem(STORAGE_DOCENTE_PROFILE);
   },
-  [AUTH_REGISTER_SUCCESS]: (state, data) => {
-    state.register = data;
-  },
+
   [SET_MESSAGE]: (state, message) => {
     state.message = message;
   }

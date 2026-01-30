@@ -14,7 +14,7 @@
                 v-model="nome"
                 type="text"
                 class="form-control form-control-lg"
-                id="txtName"
+                id="txtNome"
                 placeholder="escreve nome"
                 required
               />
@@ -38,13 +38,34 @@
                 <option value="Mecânica">Mecânica</option>              
               </select>
             </div>
+
             <div class="form-group">
               <input
-                v-model="password"
+                v-model="auth.username"
                 type="text"
+                value="ricardo.queiros@gmail.com"
                 class="form-control form-control-lg"
                 id="txtEmail"
-                placeholder="escreve a sua palavra-passe"
+                placeholder="escreve username"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                v-model="auth.password"
+                type="password"
+                class="form-control form-control-lg"
+                id="txtPassword"
+                placeholder="escreve password"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="password"
+                class="form-control form-control-lg"
+                id="txtConfirmPassword"
+                placeholder="confirma password"
                 required
               />
             </div>
@@ -80,7 +101,7 @@ export default {
       nome: "",
       email: "",
       curso: "",
-      password: ""
+      auth: { username: "", password: "" }
     };
   },
   computed: {
@@ -88,15 +109,30 @@ export default {
   },
   methods: {
     add() {
-      this.$store.dispatch(`docente/${ADD_DOCENTE}`, this.$data).then(
-        () => {
-          this.$alert(this.getMessage, "Docente adicionado!", "success");
-          router.push({ name: "listDocentes" });
-        },
-        err => {
-          this.$alert(`${err.message}`, "Erro", "error");
-        }
-      );
+      if (
+        document.querySelector("#txtPassword").value !==
+        document.querySelector("#txtConfirmPassword").value
+      ) {
+        this.$alert(
+          "Campos password não coincidem",
+          "Erro de validação do formulário",
+          "error"
+        );
+      } else {
+        this.$store.dispatch(`docente/${ADD_DOCENTE}`, this.$data).then(
+          () => {
+            this.$alert(
+              this.getMessage,
+              "Docente adicionado!",
+              "success"
+            );
+            router.push({name: 'listDocentes'});
+          },
+          err => {
+            this.$alert(`${err.message}`, "Erro", "error");
+          }
+        );
+      }
     }
   }
 };
