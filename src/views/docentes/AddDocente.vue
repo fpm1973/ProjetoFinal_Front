@@ -70,13 +70,14 @@
               />
             </div>
 
-            <button type="submit" class="btn btn-outline-success btn-lg mr-2">
-              <i class="fas fa-plus-square"></i>  ADICIONAR</button>
+            <button type="submit" title="Adicionar novo docente" class="btn btn-outline-success btn-sm mr-2">
+              <i class="fas fa-plus-square"></i>  </button>
             <router-link
-              :to="{name: 'listDocentes'}"
+              :to="{name: 'docentes'}"
               tag="button"
-              class="btn btn-outline-danger btn-lg"
-            ><i class="fas fa-window-close"></i>  CANCELAR</router-link>
+              title="Cancelar"
+              class="btn btn-outline-danger btn-sm"
+            ><i class="fas fa-window-close"></i>  </router-link>
           </form>
         </b-col>
         <b-col cols="2"></b-col>
@@ -101,6 +102,7 @@ export default {
       nome: "",
       email: "",
       curso: "",
+      confirmPassword: "", // Campo para comparar
       auth: { username: "", password: "" }
     };
   },
@@ -126,7 +128,7 @@ export default {
               "Docente adicionado!",
               "success"
             );
-            router.push({name: 'listDocentes'});
+            router.push({name: 'docentes'});
           },
           err => {
             this.$alert(`${err.message}`, "Erro", "error");

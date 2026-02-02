@@ -9,9 +9,13 @@
           
 
           <b-card-group deck class="mt-3">
-            <AdminOptionBox routeName="listDocentes" iconName="user-tie"  title="Docente"/>
-          
+            <AdminOptionBox routeName="docentes" iconName="user-tie"  title="Docente"/>
+            <AdminOptionBox routeName="alunos" iconName="graduation-cap"  title="Aluno"/>
           </b-card-group>
+          <b-card-group deck class="mt-3">
+            <AdminOptionBox routeName="propostas" iconName="handshake"  title="Proposta"/>
+          </b-card-group>
+
         </b-col>
         <b-col cols="4"></b-col>
       </b-row>

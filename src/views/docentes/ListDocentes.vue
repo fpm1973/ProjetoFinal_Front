@@ -9,12 +9,13 @@
           <router-link
             :to="{name:'addDocente'}"
             tag="button"
-            class="btn btn-outline-success mr-2 mt-2"
+            title="Adicionar novo docente"
+            class="btn btn-outline-success btn-sm mr-2 mt-2"
           >
-            <i class="fas fa-plus-square"></i> ADICIONAR DOCENTE
+            <i class="fas fa-plus-square"></i> 
           </router-link>
-          <router-link :to="{name:'admin'}" tag="button" class="btn btn-outline-info mr-2 mt-2">
-            <i class="fas fa-bars"></i> MENU PRINCIPAL
+          <router-link :to="{name:'admin'}" tag="button" title="Voltar ao menu principal" class="btn btn-outline-info btn-sm mr-2 mt-2">
+            <i class="fas fa-bars"></i> 
           </router-link>
         </b-col>
         <b-col cols="2"></b-col>
@@ -33,7 +34,7 @@
                   <i class="fas fa-arrow-down" v-else @click="sort()"></i>
                 </th>
                 <th scope="col">CURSO</th>
-                <th scope="col">AÇÕES</th>
+                <th scope="col"></th>
               </tr>
             </thead>
             <tbody>
@@ -44,23 +45,26 @@
                   <router-link
                     :to="{name:'editDocente', params:{docenteId: docente._id}}"
                     tag="button"
-                    class="btn btn-outline-success mr-2 mt-2"
+                    title="Editar docente"
+                    class="btn btn-outline-success btn-sm mr-2 mt-2"
                   >
-                    <i class="fas fa-edit"></i> EDITAR
+                    <i class="fas fa-edit"></i> 
                   </router-link>
                   <button
                     @click="viewDocente(docente._id)"
                     type="button"
-                    class="btn btn-outline-success mr-2 mt-2"
+                    title="Ver docente" 
+                    class="btn btn-outline-success btn-sm mr-2 mt-2"
                   >
-                    <i class="fas fa-search"></i> VER
+                    <i class="fas fa-search"></i> 
                   </button>
                   <button
                     @click="removeDocente(docente._id)"
                     type="button"
-                    class="btn btn-outline-danger mr-2 mt-2"
+                    title="Remover docente"
+                    class="btn btn-outline-danger btn-sm mr-2 mt-2"
                   >
-                    <i class="fas fa-trash-alt"></i> REMOVER
+                    <i class="fas fa-trash-alt"></i> 
                   </button>
                 </td>
               </tr>

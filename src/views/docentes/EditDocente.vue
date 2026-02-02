@@ -69,15 +69,16 @@
             </div>
 
 
-            <button type="submit" class="btn btn-outline-success btn-lg mr-2">
-              <i class="fas fa-edit"></i> ATUALIZAR
+            <button type="submit" title="Atualizar o docente" class="btn btn-outline-success btn-sm mr-2">
+              <i class="fas fa-edit"></i> 
             </button>
             <router-link
-              :to="{name: 'listDocentes'}"
+              :to="{name: 'docentes'}"
               tag="button"
-              class="btn btn-outline-danger btn-lg"
+              title="Cancelar"
+              class="btn btn-outline-danger btn-sm"
             >
-              <i class="fas fa-window-close"></i> CANCELAR
+              <i class="fas fa-window-close"></i> 
             </router-link>
           </form>
         </b-col>
@@ -111,7 +112,7 @@ export default {
       this.$store.dispatch(`docente/${EDIT_DOCENTE}`, this.$data.docente).then(
         () => {
           this.$alert(this.getMessage, "Docente atualizado!", "success");
-          router.push({ name: "listDocentes" });
+          router.push({ name: "docentes" });
         },
         err => {
           this.$alert(`${err.message}`, "Erro", "error");

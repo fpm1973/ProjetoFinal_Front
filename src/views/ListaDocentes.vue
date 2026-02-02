@@ -37,9 +37,7 @@
         no-local-sorting
       >
         <template #cell(nome)="data">
-          <!--router-link :to="{name: 'docente', params: {docenteId: data.item._id}}"-->
-            {{ data.value }}
-          <!--/router-link-->
+          {{ data.value }}
         </template>
       </b-table>
 
@@ -52,58 +50,51 @@
 
 <script>
 import HeaderPage from "@/components/HeaderPage.vue";
-import { FETCH_DOCENTES } from "@/store/docentes/docente.constants";
+import { FETCH_DOCENTES_LISTA } from "@/store/docentes/docentelista.constants";
 import { mapGetters } from "vuex";
 
 export default {
-  name: "DocentesList",
+  name: "DocentesLista",
   components: { HeaderPage },
   data() {
     return {
       filterName: "",
       filterCurso: "todos",
       reverse: false,
-      // Definição das colunas da tabela
       fields: [
         { key: "nome", label: "Nome do Docente", sortable: true },
         { key: "curso", label: "Curso", sortable: true },
         { key: "email", label: "E-Mail", sortable: true }
-      ],
-      docentes: []
+      ]
     };
   },
   computed: {
-    ...mapGetters("docente", ["getDocentes"]),
-    classSorter() {
-      return {
-        "fas fa-sort-alpha-up": !this.reverse,
-        "fas fa-sort-alpha-down": this.reverse
-      };
-    },
+    ...mapGetters("docentelista", ["getDocentesLista"]),
+    
     filteredDocentes() {
-      // Lógica de filtragem aplicada antes de exibir na tabela
-      let list = this.docentes.filter(docente => {
-        const matchNome = docente.nome.toLowerCase().includes(this.filterName.toLowerCase());
+      const source = this.getDocentesLista || [];
+      let list = source.filter(docente => {
+        const nome = docente.nome ? docente.nome.toLowerCase() : "";
+        const matchNome = nome.includes(this.filterName.toLowerCase());
         const matchCurso = this.filterCurso === "todos" || docente.curso === this.filterCurso;
         return matchNome && matchCurso;
       });
 
-      // Ordenação por nome
       return list.sort((a, b) => {
         let modifier = this.reverse ? -1 : 1;
         if (a.nome < b.nome) return -1 * modifier;
         if (a.nome > b.nome) return 1 * modifier;
         return 0;
       });
+    },
+    classSorter() {
+      return { "fas fa-sort-alpha-up": !this.reverse, "fas fa-sort-alpha-down": this.reverse };
     }
   },
   created() {
-    this.$store.dispatch(`docente/${FETCH_DOCENTES}`)
-      .then(() => {
-        this.docentes = [...this.getDocentes]; 
-      })
+    this.$store.dispatch(`docentelista/${FETCH_DOCENTES_LISTA}`)
       .catch(err => {
-        this.$alert(err.message, "Erro de Acesso....", "error");
+        this.$alert(err.message, "Erro", "error");
       });
   }
 };

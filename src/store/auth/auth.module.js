@@ -27,7 +27,7 @@ const state = {
 // getters
 const getters = {
   isUserLoggedIn: state => state.token != "",
-  getProfileName: state => state.profile.name,
+  getProfileName: state => state.profile.nome,
   getUserType: state => state.profile.type,
   getProfile: state => state.profile,
   getMessage: state => state.message
@@ -41,7 +41,7 @@ const actions = {
         .login(payload)
         .then(res => {
           commit(AUTH_LOGIN_SUCCESS, { token: res.token, profile: res.profile });
-          commit(SET_MESSAGE, `Bem-vindo, ${res.profile.name}!`);
+          commit(SET_MESSAGE, `Bem-vindo, ${res.profile.nome}!`);
           resolve(res);
         })
         .catch(err => reject(err))

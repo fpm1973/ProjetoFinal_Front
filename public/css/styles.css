@@ -10680,9 +10680,10 @@ a.text-dark:focus {
 
 @media (min-width: 992px) {
   .page-section .page-section-heading {
-    font-size: 3rem;
+    font-size: 2rem;
     line-height: 2.5rem;
   }
+
 }
 
 
@@ -10940,4 +10941,14 @@ form .row:first-child .floating-label-form-group {
 
 .copyright {
   background-color: #1a252f;
+}
+
+/* Esconder o ícone da estrela em todas as secções */
+.divider-custom-icon {
+  display: none !important;
+}
+
+/* Remove as linhas horizontais ao lado da estrela */
+.divider-custom .divider-custom-line {
+  display: none !important;
 }

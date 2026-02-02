@@ -15,43 +15,29 @@
 
       <b-collapse id="nav-collapse" is-nav>
         <!-- Right aligned nav items -->
-        <b-navbar-nav class="ml-auto mr-5">
-          <!--b-nav-item :to="{ name: 'docentes' }">
-            <h5 class="text-uppercase font-weight-light btn-link kbd kbd text-white">LISTA1 DOCENTES</h5>
-          </b-nav-item-->
+        <b-navbar-nav class="ml-auto mr-5 align-items-center">
 
-          <div v-if="isUserLoggedIn">
-            <div v-if="getUserType === 'user'">
-             </div>
-            <div v-else>
-              <b-nav-item :to="{ name: 'docentes' }"><h5 class="text-uppercase font-weight-light btn-link kbd kbd text-white">LISTA DOCENTES</h5></b-nav-item>
-            </div>
-          </div>
-          <div v-else>
-          </div>
+          <template v-if="isUserLoggedIn">
+            <b-nav-item :to="{ name: 'Listadocentes' }">
+              <h5 class="nav-link-custom">DOCENTES</h5>
+            </b-nav-item>
+            <b-nav-item :to="{ name: 'admin' }">
+              <h5 class="nav-link-custom">GESTÃO DE PROPOSTAS</h5>
+            </b-nav-item>
+            <b-nav-item @click="logout">
+              <h5 class="nav-link-custom">SAIR</h5>
+            </b-nav-item>
+            <span class="text-white ml-2 font-weight-bold">Olá, {{ getProfileName }}</span>
+          </template>
+         <template v-else>
+            <b-nav-item :to="{ name: 'Listadocentes' }">
+              <h5 class="nav-link-custom">LISTA DOCENTES</h5>
+            </b-nav-item>
+            <b-nav-item :to="{ name: 'login' }">
+              <h5 class="nav-link-custom">LOGIN</h5>
+            </b-nav-item>
+          </template>
 
-          <div v-if="isUserLoggedIn">
-            <div v-if="getUserType === 'user'">
-             </div>
-            <div v-else>
-              <b-nav-item :to="{ name: 'admin' }"><h5 class="text-uppercase font-weight-light btn-link kbd kbd text-white">GESTÃO DE PROPOSTAS</h5></b-nav-item>
-            </div>
-          </div>
-          <div v-else>
-            <b-nav-item :to="{ name: 'login' }"><h5 class="text-uppercase font-weight-light btn-link kbd kbd text-white">LOGIN</h5></b-nav-item>
-          </div>
-
-          <div v-if="isUserLoggedIn">
-            <div v-if="getUserType === 'user'">
-             </div>
-            <div v-else>
-              <b-nav-item @click="logout">
-                <h5 class="text-uppercase font-weight-light btn-link kbd text-white">SAIR</h5>
-              </b-nav-item>
-            </div>
-          </div>
-          <div v-else>
-          </div>
 
         </b-navbar-nav>
       </b-collapse>

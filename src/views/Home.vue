@@ -53,7 +53,6 @@
 </template>
 
 <script>
-import { FETCH_USERS } from "@/store/users/user.constants";
 import { SEND_EMAIL } from "@/store/constants";
 import router from "@/router";
 import { mapGetters } from "vuex";
@@ -85,9 +84,7 @@ export default {
     }
   },
   created() {
-    if (this.isUserLoggedIn) {
-      this.$store.dispatch(`user/${FETCH_USERS}`);
-    }
+
   }
 };
 </script>

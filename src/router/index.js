@@ -21,7 +21,7 @@ const routes = [
   },
   {
     path: "/admin/docentes",
-    name: "listDocentes",
+    name: "docentes",
     component: () => import("@/views/docentes/ListDocentes.vue")
   },
   {
@@ -37,10 +37,45 @@ const routes = [
 
 
   {
-    path: "/docentes",
-    name: "docentes",
-    component: () => import("@/views/Docentes.vue")
+    path: "/Listadocentes",
+    name: "Listadocentes",
+    component: () => import("@/views/ListaDocentes.vue")
   },
+
+
+  {
+    path: "/admin/propostas",
+    name: "propostas",
+    component: () => import("@/views/propostas/ListPropostas.vue")
+  },
+  {
+    path: "/admin/propostas/add",
+    name: "addProposta",
+    component: () => import("@/views/propostas/AddProposta.vue")
+  },
+  {
+    path: "/admin/propostas/:propostaId",
+    name: "editProposta",
+    component: () => import("@/views/propostas/EditProposta.vue")
+  },
+
+
+  {
+    path: "/admin/alunos",
+    name: "alunos",
+    component: () => import("@/views/alunos/ListAlunos.vue")
+  },
+  {
+    path: "/admin/alunos/add",
+    name: "addAluno",
+    component: () => import("@/views/alunos/AddAluno.vue")
+  },
+  {
+    path: "/admin/alunos/:propostaId",
+    name: "editAluno",
+    component: () => import("@/views/alunos/EditAluno.vue")
+  },
+
 
   // Redirect to 404 page, if no match found
   {
